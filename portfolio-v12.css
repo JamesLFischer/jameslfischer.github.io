@@ -1973,6 +1973,10 @@ section[id], article[id], [id] { scroll-margin-top: 96px; }
   text-transform: uppercase;
 }
 .clyno-card .project-content h3 { margin-top: 6px; }
+/* Shared 680px paragraph measure is for two-column featured cards.
+   Clyno is a full-width stack, so that cap left the description on the
+   left while the trailer, heading, and Built/Trailer brief filled the card. */
+.clyno-card .project-content > p:not(.project-kicker) { max-width: none; }
 .clyno-card .tags { margin-top: 16px; }
 .clyno-card .related-posts { margin-top: 18px; }
 .clyno-card .related-posts .text-link { display: inline; margin-top: 0; }
