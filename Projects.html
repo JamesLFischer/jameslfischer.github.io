@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://jameslfischer.github.io/og-james-fischer-mosaic-2026-11-14-1200x630.jpg">
   <meta name="twitter:image:alt" content="James Fischer. Seattle, IT Ops, CRT art, VHS: name card over a mosaic of his own circuit-bent CRT and VHS frames">
   <title>Projects | James Fischer</title>
-  <link rel="stylesheet" href="portfolio-v12.css?v=77">
+  <link rel="stylesheet" href="portfolio-v12.css?v=79">
   <link rel="stylesheet" href="vhs-theme-f.css?v=23">
   <link rel="preload" href="fonts/05-zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/06-J7aHnp1uDWRBEqV98dVQztYldFcLowEF.woff2" as="font" type="font/woff2" crossorigin>
@@ -71,7 +71,7 @@
         </figure>
         <div class="project-content">
           <p class="project-kicker">Next.js · TypeScript · Supabase</p>
-          <h3>clyno</h3>
+          <h3>Clyno — Adaptive AI Study Platform</h3>
           <p>A web app that gives each of your classes its own AI tutor, then tests you on what you're learning. Connect your school apps (Canvas, Moodle, Blackboard, Brightspace, Schoology and more) and clyno creates a subject for each class, pulling in everything it can as context for that subject's tutor. Upload your own notes, slides and PDFs, and the tutor can use them as context to teach and quiz you. The tutor quizzes you on your class material and explains every miss by quoting your own notes. Spaced review with the FSRS algorithm brings weak topics back before you forget them, and timed practice exams are built around them. It tracks your grade against your passing line and how ready you are for each exam, with push reminders before due dates.</p>
           <dl class="project-brief">
             <div><dt>Built</dt><dd>Next.js 15, React 19, TypeScript and Tailwind CSS 4 on Vercel. Supabase for Auth and Postgres, with row-level security and pgvector for retrieval over your course material. LMS sync, the ingest pipeline and FSRS scheduling (ts-fsrs) are written in the app. Stripe for payments, Venice for inference, or students can bring their own key. It's an installable PWA with web push.</dd></div>
@@ -168,49 +168,56 @@ status: reasoning under uncertainty_</code></pre>
           <a class="text-link" href="https://github.com/JamesLFischer/jameslfischer.github.io" target="_blank" rel="noopener">View the source on GitHub ↗</a>
         </div>
       </article>
-      <article class="project-card project-featured vhs-card reveal" id="vhs-render-pipeline">
+      <article class="project-card project-featured clyno-card genmedia-card reveal" id="vhs-render-pipeline">
         <div class="project-meta">
-          <span>Ongoing</span>
-          <span>Since Nov 2026</span>
+          <span>Technical Art · Media</span>
+          <span>Nov 2026 – Present</span>
         </div>
-        <figure class="project-shot">
-          <img src="media/vhs-render-02-poster.webp" alt="Still from Render 02: a skeleton in front of a wall of CRT televisions, from the VHS low-poly pipeline." width="576" height="768" loading="lazy" decoding="async">
-        </figure>
+        <div class="genmedia-stills" aria-label="Render showcase">
+          <figure class="genmedia-tile genmedia-tile--r01">
+            <img src="media/vhs-render-01-poster.webp" alt="Still from Render 01: a skeleton beside a row of CRT televisions." width="768" height="1024" loading="lazy" decoding="async">
+            <figcaption>Render 01</figcaption>
+          </figure>
+          <figure class="genmedia-tile genmedia-tile--r02">
+            <img src="media/vhs-render-02-poster.webp" alt="Still from Render 02: a skeleton in front of a wall of CRT televisions, from the custom LoRA and diffusion pipeline." width="576" height="768" loading="lazy" decoding="async">
+            <figcaption>Render 02</figcaption>
+          </figure>
+          <figure class="genmedia-tile genmedia-tile--r03">
+            <img src="media/vhs-render-03-poster.webp" alt="Still from Render 03." width="768" height="1024" loading="lazy" decoding="async">
+            <figcaption>Render 03</figcaption>
+          </figure>
+          <figure class="genmedia-tile genmedia-tile--r04">
+            <img src="media/vhs-render-04-poster.webp" alt="Still from Render 04, PushingUpDaisies: a night village with wooden houses, a cross, a skeletal hand, a CRT, and a deer." width="720" height="480" loading="lazy" decoding="async">
+            <figcaption>Render 04</figcaption>
+          </figure>
+          <figure class="genmedia-tile genmedia-tile--date-night" id="photoreal-vhs">
+            <img src="media/date-night-poster.webp" alt="Date Night still, the first public clip from the photorealistic diffusion workflow." width="572" height="1000" loading="lazy" decoding="async">
+            <figcaption>Date Night</figcaption>
+          </figure>
+          <figure class="genmedia-tile genmedia-tile--blnt">
+            <img src="media/better-luck-next-time-poster.webp" alt="A skeleton with a flower looks through a red-lit cabin window." width="720" height="480" loading="lazy" decoding="async">
+            <figcaption>BetterLuckNextTime</figcaption>
+          </figure>
+        </div>
         <div class="project-content">
-          <p class="project-kicker">ComfyUI · Blender · Python · FFmpeg</p>
-          <h3>VHS Low-Poly Pipeline</h3>
-          <p>A local pipeline that makes VHS-style footage for an indie game I’m developing. Custom SDXL LoRA trained on about 4,000 frames from my own VHS and art datasets, ComfyUI with ControlNet for character consistency, Python-scripted camera and character animation, a custom animated VHS filter piped into ffmpeg, and an ownership watermark baked in before the tape filter. Runs on a laptop GPU with 8 GB of VRAM.</p>
+          <p class="project-kicker">ComfyUI · LoRA · Blender · Python · FFmpeg</p>
+          <h3>Technical Art &amp; Generative Media</h3>
+          <p>Technical art and generative media covering 2D/3D Blender work, including BetterLuckNextTime and the Cycles elements in Render 04, plus local diffusion pipelines for Renders 01–04 and Date Night. Custom LoRAs are fine-tuned on Stable Diffusion 1.5 and SDXL from curated datasets, including about 4,000 captioned frames from my own tape and art collections. Local ComfyUI workflows cover both looks: ControlNet holds character consistency on the stylized side, while RealVisXL, Z-Image Turbo, a found-footage LoRA, and Wan 2.2 speech-to-video handle photoreal stills and talking performances. Blender renders 3D scene elements that are composited into the clips, and a custom animated tape filter, Python camera and character motion, watermarking, and FFmpeg finish the masters. The pipelines run on a laptop GPU with 8 GB of VRAM.</p>
+          <dl class="project-brief">
+            <div><dt>LoRA</dt><dd>Custom SD 1.5 and SDXL LoRA fine-tunes on curated datasets, including an SDXL LoRA trained on about 4,000 captioned frames from my own analog tape and art collections.</dd></div>
+            <div><dt>ComfyUI</dt><dd>Local generation workflows for stylized analog/retro frames and photoreal outputs. ControlNet and a 3D character lock keep the stylized figure consistent. Photoreal stills use RealVisXL or Z-Image Turbo with a found-footage LoRA, then a mild tape grade. Wan 2.2 speech-to-video drives lip-synced performances.</dd></div>
+            <div><dt>3D / finish</dt><dd>Blender Cycles renders 3D scene elements for clips such as Render 04. Python handles camera moves, 2.5D character motion, compositing, and the animated tape filter. Masters are watermarked and piped into FFmpeg.</dd></div>
+          </dl>
           <ul class="tags" aria-label="Technologies and concepts">
-            <li>ComfyUI</li><li>Blender</li><li>Stable Diffusion</li><li>Python</li><li>FFmpeg</li><li>Game Development</li>
+            <li>ComfyUI</li><li>SD 1.5</li><li>SDXL</li><li>LoRA</li><li>Blender</li><li>Z-Image</li><li>Wan 2.2</li><li>Python</li><li>FFmpeg</li>
           </ul>
+          <a class="text-link" href="Graphic-Art.html#date-night">View the gallery on Art &amp; Interactive Media →</a>
           <div class="related-posts">
             <p class="project-kicker">Related posts</p>
             <ul>
               <li><a class="text-link" href="blog/render-04-pushing-up-daisies.html">Render_04 - PushingUpDaisies →</a></li>
               <li><a class="text-link" href="blog/render-03.html">Render_03 →</a></li>
-              <li><a class="text-link" href="blog/vhs-render-pipeline.html">Building a VHS Low-Poly Pipeline: Renders 01 and 02 →</a></li>
-            </ul>
-          </div>
-        </div>
-      </article>
-      <article class="project-card project-featured vhs-card date-night-card reveal" id="photoreal-vhs">
-        <div class="project-meta">
-          <span>ComfyUI</span>
-          <span>Nov 2026</span>
-        </div>
-        <figure class="project-shot">
-          <img src="media/date-night-poster.webp" alt="Date Night still, the first public clip from the photoreal VHS workflow." width="572" height="1000" loading="lazy" decoding="async">
-        </figure>
-        <div class="project-content">
-          <p class="project-kicker">ComfyUI · Z-Image · Wan 2.2</p>
-          <h3>Photoreal VHS Workflow</h3>
-          <p>A local ComfyUI workflow for photoreal found-footage clips. Stills come from Z-Image Turbo and a found-footage LoRA, then a mild VHS grade. Talking performances are driven by Wan 2.2 speech-to-video. Image and motion render on an 8 GB GPU. First public clip: Date Night.</p>
-          <ul class="tags" aria-label="Technologies and concepts">
-            <li>ComfyUI</li><li>Z-Image</li><li>Wan 2.2</li><li>VHS</li>
-          </ul>
-          <div class="related-posts">
-            <p class="project-kicker">Related posts</p>
-            <ul>
+              <li><a class="text-link" href="blog/vhs-render-pipeline.html">Building a Custom LoRA &amp; Diffusion Pipeline: Renders 01 and 02 →</a></li>
               <li><a class="text-link" href="blog/date-night.html">Date Night: a photoreal VHS clip from a new ComfyUI workflow →</a></li>
             </ul>
           </div>

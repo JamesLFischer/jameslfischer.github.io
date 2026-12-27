@@ -1987,3 +1987,56 @@ section[id], article[id], [id] { scroll-margin-top: 96px; }
   .project-card.project-featured.clyno-card { padding: 16px; }
   .clyno-card .project-meta { margin-bottom: 8px; }
 }
+
+/* Unified generative-media card on Projects: full-width equal-height render grid. */
+.genmedia-stills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.genmedia-tile {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.genmedia-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.genmedia-tile--r01 img { object-position: 62% 40%; }
+.genmedia-tile--r02 img { object-position: 74% 36%; }
+.genmedia-tile--r03 img { object-position: 50% 58%; }
+.genmedia-tile--r04 img { object-position: 50% 52%; }
+.genmedia-tile--date-night img { object-position: 50% 64%; }
+.genmedia-tile--blnt img { object-position: 36% 58%; }
+.genmedia-tile figcaption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  margin: 0;
+  padding: 3px 7px;
+  color: #f4f1ea;
+  background: rgba(8, 10, 12, .72);
+  border-radius: 4px;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.genmedia-card .text-link { display: inline-block; margin-top: 16px; }
+@media (max-width: 760px) {
+  .genmedia-stills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .genmedia-tile { aspect-ratio: 1 / 1; }
+  .genmedia-tile figcaption { left: 6px; bottom: 6px; font-size: .58rem; }
+}
