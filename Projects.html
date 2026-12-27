@@ -72,7 +72,7 @@
         <div class="project-content">
           <p class="project-kicker">Next.js · TypeScript · Supabase</p>
           <h3>Clyno — Adaptive AI Study Platform</h3>
-          <p>A web app that gives each of your classes its own AI tutor, then tests you on what you're learning. Connect your school apps (Canvas, Moodle, Blackboard, Brightspace, Schoology and more) and clyno creates a subject for each class, pulling in everything it can as context for that subject's tutor. Upload your own notes, slides and PDFs, and the tutor can use them as context to teach and quiz you. The tutor quizzes you on your class material and explains every miss by quoting your own notes. Spaced review with the FSRS algorithm brings weak topics back before you forget them, and timed practice exams are built around them. It tracks your grade against your passing line and how ready you are for each exam, with push reminders before due dates.</p>
+          <p>A web app that gives each of your classes its own AI tutor, then tests you on what you're learning. Connect your school apps (Canvas, Moodle, Blackboard, Brightspace, Schoology and more) and Clyno creates a subject for each class, pulling in everything it can as context for that subject's tutor. Upload your own notes, slides and PDFs, and the tutor can use them as context to teach and quiz you. The tutor quizzes you on your class material and explains every miss by quoting your own notes. Spaced review with the FSRS algorithm brings weak topics back before you forget them, and timed practice exams are built around them. It tracks your grade against your passing line and how ready you are for each exam, with push reminders before due dates.</p>
           <dl class="project-brief">
             <div><dt>Built</dt><dd>Next.js 15, React 19, TypeScript and Tailwind CSS 4 on Vercel. Supabase for Auth and Postgres, with row-level security and pgvector for retrieval over your course material. LMS sync, the ingest pipeline and FSRS scheduling (ts-fsrs) are written in the app. Stripe for payments, Venice for inference, or students can bring their own key. It's an installable PWA with web push.</dd></div>
             <div><dt>Trailer</dt><dd>Built in Remotion from clyno's own screens, with an original track made for it.</dd></div>
@@ -175,28 +175,28 @@ status: reasoning under uncertainty_</code></pre>
         </div>
         <div class="genmedia-stills" aria-label="Render showcase">
           <figure class="genmedia-tile genmedia-tile--r01">
-            <img src="media/vhs-render-01-poster.webp" alt="Still from Render 01: a skeleton beside a row of CRT televisions." width="768" height="1024" loading="lazy" decoding="async">
-            <figcaption>Render 01</figcaption>
+            <img src="media/vhs-render-01-poster.webp" alt="A skeleton beside a row of CRT televisions." width="768" height="1024" loading="lazy" decoding="async">
+            <figcaption>Skeleton beside CRT TVs</figcaption>
           </figure>
           <figure class="genmedia-tile genmedia-tile--r02">
-            <img src="media/vhs-render-02-poster.webp" alt="Still from Render 02: a skeleton in front of a wall of CRT televisions, from the custom LoRA and diffusion pipeline." width="576" height="768" loading="lazy" decoding="async">
-            <figcaption>Render 02</figcaption>
+            <img src="media/vhs-render-02-poster.webp" alt="A skeleton walking toward a wall of glowing CRT televisions." width="576" height="768" loading="lazy" decoding="async">
+            <figcaption>Skeleton at a wall of CRTs</figcaption>
           </figure>
           <figure class="genmedia-tile genmedia-tile--r03">
-            <img src="media/vhs-render-03-poster.webp" alt="Still from Render 03." width="768" height="1024" loading="lazy" decoding="async">
-            <figcaption>Render 03</figcaption>
+            <img src="media/vhs-render-03-poster.webp" alt="A CRT-headed figure standing in a dark street." width="768" height="1024" loading="lazy" decoding="async">
+            <figcaption>CRT-headed town figure</figcaption>
           </figure>
           <figure class="genmedia-tile genmedia-tile--r04">
-            <img src="media/vhs-render-04-poster.webp" alt="Still from Render 04, PushingUpDaisies: a night village with wooden houses, a cross, a skeletal hand, a CRT, and a deer." width="720" height="480" loading="lazy" decoding="async">
-            <figcaption>Render 04</figcaption>
+            <img src="media/vhs-render-04-poster.webp" alt="A night village scene composited with Blender 3D and VHS grading." width="720" height="480" loading="lazy" decoding="async">
+            <figcaption>Night village VHS scene</figcaption>
           </figure>
           <figure class="genmedia-tile genmedia-tile--date-night" id="photoreal-vhs">
-            <img src="media/date-night-poster.webp" alt="Date Night still, the first public clip from the photorealistic diffusion workflow." width="572" height="1000" loading="lazy" decoding="async">
-            <figcaption>Date Night</figcaption>
+            <img src="media/date-night-poster.webp" alt="Still from a photoreal VHS clip built in ComfyUI." width="572" height="1000" loading="lazy" decoding="async">
+            <figcaption>Photoreal VHS clip</figcaption>
           </figure>
           <figure class="genmedia-tile genmedia-tile--blnt">
-            <img src="media/better-luck-next-time-poster.webp" alt="A skeleton with a flower looks through a red-lit cabin window." width="720" height="480" loading="lazy" decoding="async">
-            <figcaption>BetterLuckNextTime</figcaption>
+            <img src="media/better-luck-next-time-poster.webp" alt="A procedural Blender skeleton holding a flower at a cabin window." width="720" height="480" loading="lazy" decoding="async">
+            <figcaption>Skeleton at a cabin window</figcaption>
           </figure>
         </div>
         <div class="project-content">
@@ -206,7 +206,7 @@ status: reasoning under uncertainty_</code></pre>
           <dl class="project-brief">
             <div><dt>LoRA</dt><dd>Custom SD 1.5 and SDXL LoRA fine-tunes on curated datasets, including an SDXL LoRA trained on about 4,000 captioned frames from my own analog tape and art collections.</dd></div>
             <div><dt>ComfyUI</dt><dd>Local generation workflows for stylized analog/retro frames and photoreal outputs. ControlNet and a 3D character lock keep the stylized figure consistent. Photoreal stills use RealVisXL or Z-Image Turbo with a found-footage LoRA, then a mild tape grade. Wan 2.2 speech-to-video drives lip-synced performances.</dd></div>
-            <div><dt>3D / finish</dt><dd>Blender Cycles renders 3D scene elements for clips such as Render 04. Python handles camera moves, 2.5D character motion, compositing, and the animated tape filter. Masters are watermarked and piped into FFmpeg.</dd></div>
+            <div><dt>3D / finish</dt><dd>Blender Cycles renders 3D scene elements that are composited into the clips. Python handles camera moves, 2.5D character motion, compositing, and the animated tape filter. Masters are watermarked and piped into FFmpeg.</dd></div>
           </dl>
           <ul class="tags" aria-label="Technologies and concepts">
             <li>ComfyUI</li><li>SD 1.5</li><li>SDXL</li><li>LoRA</li><li>Blender</li><li>Z-Image</li><li>Wan 2.2</li><li>Python</li><li>FFmpeg</li>
@@ -215,10 +215,11 @@ status: reasoning under uncertainty_</code></pre>
           <div class="related-posts">
             <p class="project-kicker">Related posts</p>
             <ul>
-              <li><a class="text-link" href="blog/render-04-pushing-up-daisies.html">Render_04 - PushingUpDaisies →</a></li>
-              <li><a class="text-link" href="blog/render-03.html">Render_03 →</a></li>
-              <li><a class="text-link" href="blog/vhs-render-pipeline.html">Building a Custom LoRA &amp; Diffusion Pipeline: Renders 01 and 02 →</a></li>
-              <li><a class="text-link" href="blog/date-night.html">Date Night: a photoreal VHS clip from a new ComfyUI workflow →</a></li>
+              <li><a class="text-link" href="blog/render-04-pushing-up-daisies.html">Night Village VHS Scene: ComfyUI Plates &amp; Blender 3D →</a></li>
+              <li><a class="text-link" href="blog/date-night.html">Photoreal VHS Clip from a Local ComfyUI Workflow →</a></li>
+              <li><a class="text-link" href="blog/better-luck-next-time.html">Skeleton at the Cabin Window: Procedural Blender Animation →</a></li>
+              <li><a class="text-link" href="blog/render-03.html">CRT-Headed Figure: Local VHS Diffusion Clip →</a></li>
+              <li><a class="text-link" href="blog/vhs-render-pipeline.html">Building a Custom LoRA &amp; Diffusion Pipeline →</a></li>
             </ul>
           </div>
         </div>
