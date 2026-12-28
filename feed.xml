@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>James Fischer Blog</title>
+    <link>https://jameslfischer.github.io/Blog.html</link>
+    <description>Notes on projects and process from James Fischer.</description>
+    <language>en-us</language>
+    <atom:link href="https://jameslfischer.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Announcing clyno: a tutor for each of your classes</title>
+      <link>https://jameslfischer.github.io/blog/clyno-announcement-trailer.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/clyno-announcement-trailer.html</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>clyno is a web app that gives each of your classes its own AI tutor, then tests you on what you're learning. Here is the 44-second announcement trailer.</description>
+    </item>
+    <item>
+      <title>Night Village VHS Scene: ComfyUI Plates &amp; Blender 3D</title>
+      <link>https://jameslfischer.github.io/blog/render-04-pushing-up-daisies.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/render-04-pushing-up-daisies.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A 26-second night village VHS scene from the Technical Art &amp; Generative Media project, combining ComfyUI plates, Blender Cycles 3D, and neural matting locally on an 8 GB GPU.</description>
+    </item>
+    <item>
+      <title>Photoreal VHS Clip from a Local ComfyUI Workflow</title>
+      <link>https://jameslfischer.github.io/blog/date-night.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/date-night.html</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A short photoreal VHS clip from the Technical Art &amp; Generative Media project, pairing Z-Image Turbo with Wan 2.2 speech-to-video locally.</description>
+    </item>
+    <item>
+      <title>Skeleton at the Cabin Window: Procedural Blender Animation</title>
+      <link>https://jameslfischer.github.io/blog/better-luck-next-time.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/better-luck-next-time.html</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A procedural Blender animation of a skeleton carrying a flower to a cabin window, finished with a custom VHS filter.</description>
+    </item>
+    <item>
+      <title>CRT-Headed Figure: Local VHS Diffusion Clip</title>
+      <link>https://jameslfischer.github.io/blog/render-03.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/render-03.html</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A 20-second VHS clip from the Technical Art &amp; Generative Media project featuring a CRT-headed figure channel-surfing through analog static.</description>
+    </item>
+    <item>
+      <title>Building a Custom LoRA &amp; Diffusion Pipeline</title>
+      <link>https://jameslfischer.github.io/blog/vhs-render-pipeline.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/vhs-render-pipeline.html</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Two clips from the Technical Art &amp; Generative Media project, made with a custom LoRA and diffusion pipeline that runs locally on a laptop GPU with 8 GB of VRAM.</description>
+    </item>
+  </channel>
+</rss>

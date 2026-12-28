@@ -73,6 +73,29 @@
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.post-views {
+  white-space: nowrap;
+}
+.post-views[hidden] { display: none; }
+.post-views::before {
+  content: "·";
+  margin: 0 .55em;
+  color: inherit;
+  opacity: .7;
+}
+.blog-rss {
+  margin: 18px 0 0;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.blog-rss a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.blog-rss a:hover,
+.blog-rss a:focus-visible { text-decoration: underline; }
 .post-card .post-excerpt {
   margin: 0;
   color: var(--muted);

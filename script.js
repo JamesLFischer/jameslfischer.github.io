@@ -44,6 +44,92 @@ if ('IntersectionObserver' in window) {
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+// Blog view counts from GoatCounter's public JSON counter.
+// Hidden until a real number arrives so a blocked, offline, or empty
+// response never leaves NaN / undefined in the byline.
+(() => {
+  const nodes = document.querySelectorAll('.post-views');
+  if (!nodes.length || typeof fetch !== 'function') return;
+
+  const ENDPOINT = 'https://jameslfischer.goatcounter.com/counter/';
+
+  const parseCount = (raw) => {
+    if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) return Math.floor(raw);
+    if (raw == null) return null;
+    const digits = String(raw).replace(/[^\d]/g, '');
+    if (!digits) return null;
+    const n = Number(digits);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  const normalizePath = (path) => {
+    if (!path) return '';
+    let value = String(path).trim();
+    try { value = decodeURIComponent(value); } catch (err) { /* keep raw */ }
+    if (!value.startsWith('/')) value = '/' + value;
+    if (value.length > 1) value = value.replace(/\/+$/, '');
+    return value;
+  };
+
+  const pagePath = () => {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.get_data === 'function') {
+        const recorded = window.goatcounter.get_data();
+        if (recorded && recorded.p) return normalizePath(recorded.p);
+      }
+    } catch (err) { /* count.js may be blocked */ }
+    return normalizePath(location.pathname);
+  };
+
+  const candidatePaths = (path) => {
+    const paths = [path];
+    if (/\.html$/i.test(path)) paths.push(path.replace(/\.html$/i, ''));
+    else paths.push(path + '.html');
+    return paths.filter((item, i, all) => item && all.indexOf(item) === i);
+  };
+
+  const labelFor = (n) => (n === 1 ? '1 view' : n.toLocaleString('en-US') + ' views');
+
+  const readCount = (path) => {
+    const url = ENDPOINT + encodeURIComponent(path) + '.json';
+    return fetch(url, { credentials: 'omit', mode: 'cors' }).then((res) => {
+      return res.json().then((data) => {
+        const n = parseCount(data && (data.count != null ? data.count : data.count_unique));
+        if (n == null) return null;
+        // GoatCounter answers 404 with count 0 when a path has no hits yet.
+        if (!res.ok && n !== 0) return null;
+        return n;
+      }).catch(() => null);
+    }).catch(() => null);
+  };
+
+  const resolveCount = (path) => {
+    const paths = candidatePaths(path);
+    return readCount(paths[0]).then((first) => {
+      if (first != null && first > 0) return first;
+      if (paths.length < 2) return first;
+      return readCount(paths[1]).then((second) => {
+        if (second != null && second > 0) return second;
+        if (first != null) return first;
+        return second;
+      });
+    });
+  };
+
+  const show = (el, n) => {
+    if (n == null || !Number.isFinite(n) || n < 0) return;
+    el.textContent = labelFor(n);
+    el.hidden = false;
+  };
+
+  nodes.forEach((el) => {
+    const explicit = el.getAttribute('data-gc-path');
+    const path = normalizePath(explicit || pagePath());
+    if (!path || location.protocol === 'file:') return;
+    resolveCount(path).then((n) => show(el, n));
+  });
+})();
+
 // Art video cards: each video gets its own play/pause toggle that controls only that video.
 // Ambient loops (e.g. the Radmin capture): silent, always playing, no toggle.
 // Reduced motion: stop and show the poster frame instead.
