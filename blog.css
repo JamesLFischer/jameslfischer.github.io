@@ -83,19 +83,97 @@
   color: inherit;
   opacity: .7;
 }
-.blog-rss {
-  margin: 18px 0 0;
-  font-family: "Share Tech Mono", ui-monospace, monospace;
-  font-size: .78rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+/* Follow.it email subscribe bar (index + post pages). */
+.blog-subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  max-width: 42rem;
+  margin: 28px 0 0;
+  padding: 12px 14px;
+  background: var(--surface, #11151a);
+  border: 1px solid var(--line, #2a3138);
 }
-.blog-rss a {
+.blog-subscribe--index {
+  max-width: 46rem;
+  margin: 0 0 28px;
+}
+.blog-subscribe-label,
+.capability-grid article.blog-post .blog-subscribe-label {
+  margin: 0;
+  max-width: none;
+  color: var(--text, #f2f4f5);
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: .76rem;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.blog-subscribe-form {
+  display: flex;
+  flex: 1 1 16rem;
+  min-width: 0;
+  gap: 8px;
+}
+.blog-subscribe-form input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--text, #f2f4f5);
+  background: var(--bg, #0b0d10);
+  border: 1px solid var(--line, #2a3138);
+  border-radius: 0;
+  font: inherit;
+  font-size: .92rem;
+}
+.blog-subscribe-form input[type="email"]::placeholder { color: #7d8790; }
+.blog-subscribe-form input[type="email"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.blog-subscribe-form button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  color: #1a0a16;
+  background: var(--accent, #56f5c6);
+  border: 1px solid var(--accent, #56f5c6);
+  border-radius: 0;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.blog-subscribe-form button:hover,
+.blog-subscribe-form button:focus-visible {
+  color: #1a0a16;
+  background: var(--accent-2, #baffea);
+  border-color: var(--accent-2, #baffea);
+}
+.blog-subscribe-rss {
   color: var(--accent);
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: .74rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   text-decoration: none;
 }
-.blog-rss a:hover,
-.blog-rss a:focus-visible { text-decoration: underline; }
+.blog-subscribe-rss:hover,
+.blog-subscribe-rss:focus-visible { text-decoration: underline; }
+@media (max-width: 640px) {
+  .blog-subscribe { align-items: stretch; }
+  .blog-subscribe-label,
+  .capability-grid article.blog-post .blog-subscribe-label {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+  .blog-subscribe-form { flex: 1 1 100%; }
+}
 .post-card .post-excerpt {
   margin: 0;
   color: var(--muted);
