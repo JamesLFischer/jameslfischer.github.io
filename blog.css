@@ -155,16 +155,6 @@
   background: var(--accent-2, #baffea);
   border-color: var(--accent-2, #baffea);
 }
-.blog-subscribe-rss {
-  color: var(--accent);
-  font-family: "Share Tech Mono", ui-monospace, monospace;
-  font-size: .74rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.blog-subscribe-rss:hover,
-.blog-subscribe-rss:focus-visible { text-decoration: underline; }
 @media (max-width: 640px) {
   .blog-subscribe { align-items: stretch; }
   .blog-subscribe-label,
