@@ -6,7 +6,14 @@
     <description>Notes on projects and process from James Fischer.</description>
     <language>en-us</language>
     <atom:link href="https://jameslfischer.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Band for Band: a browser game where the bigger bag wins</title>
+      <link>https://jameslfischer.github.io/blog/band-for-band.html</link>
+      <guid isPermaLink="true">https://jameslfischer.github.io/blog/band-for-band.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Band for Band is a browser game I designed and built. Whoever has more money wins in 1v1s, Free-For-All, and custom lobbies.</description>
+    </item>
     <item>
       <title>Announcing clyno: a tutor for each of your classes</title>
       <link>https://jameslfischer.github.io/blog/clyno-announcement-trailer.html</link>
