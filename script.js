@@ -27,19 +27,58 @@ if (menuButton && nav) {
 }
 
 const revealItems = document.querySelectorAll('.reveal');
+
+// Cached images can finish before a load listener is attached, and a refresh
+// can restore them already complete. Decode those immediately so a thumbnail
+// does not sit on the black card background waiting for an event that already fired.
+function paintImage(img) {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  if (typeof img.decode === 'function') img.decode().catch(() => {});
+}
+function paintImages(root) {
+  (root || document).querySelectorAll('img').forEach((img) => {
+    if (img.complete) paintImage(img);
+    else img.addEventListener('load', () => paintImage(img), { once: true });
+  });
+}
+function revealItem(item) {
+  item.classList.add('visible');
+  paintImages(item);
+}
+function revealIfOnScreen(item) {
+  const rect = item.getBoundingClientRect();
+  if (rect.bottom > 0 && rect.top < window.innerHeight) revealItem(item);
+}
+
 if ('IntersectionObserver' in window) {
+  // threshold 0: a tall blog section can be taller than the viewport, and a
+  // 0.12 threshold can leave it at opacity 0. Any visible pixel is enough.
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        revealItem(entry.target);
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0, rootMargin: '80px 0px' });
   revealItems.forEach((item) => observer.observe(item));
 } else {
-  revealItems.forEach((item) => item.classList.add('visible'));
+  revealItems.forEach((item) => revealItem(item));
 }
+paintImages(document);
+window.addEventListener('pageshow', () => {
+  revealItems.forEach((item) => {
+    if (item.classList.contains('visible')) paintImages(item);
+    else revealIfOnScreen(item);
+  });
+  paintImages(document);
+});
+// If the observer never fires, do not leave on-screen content invisible.
+window.setTimeout(() => {
+  revealItems.forEach((item) => {
+    if (!item.classList.contains('visible')) revealIfOnScreen(item);
+  });
+}, 1200);
 
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
